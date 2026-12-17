@@ -1,3 +1,30 @@
+<style>
+  /* Make the "Abstract" toggles look clickable */
+  details > summary {
+    display: inline-block;
+    cursor: pointer;
+    list-style: none;
+    padding: 0.3em 0.9em;
+    margin: 0.3em 0;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    font-weight: 600;
+    user-select: none;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 0.45em;
+    transition: transform 0.15s ease;
+  }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details > summary::after { content: " (click to expand)"; font-weight: 400; opacity: 0.75; }
+  details[open] > summary::after { content: " (click to collapse)"; }
+  details > summary:hover { opacity: 0.8; }
+  details[open] > summary { margin-bottom: 0.5em; }
+</style>
+
 <nav class="workshop-nav">
   <a href="#home">Home</a>
   <a href="#program">Programme</a>
